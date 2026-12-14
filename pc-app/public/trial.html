@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GestureOS · Accuracy test</title>
+<link rel="icon" href="/icons/app.svg">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #000; color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px; height: 100vh; box-sizing: border-box; }
+  canvas { width: 100%; height: 100%; background: #111; border-radius: 12px; }
+  .side { display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+  .prompt { background: #1c1c1e; border-radius: 12px; padding: 16px; text-align: center; }
+  .prompt .big { font-size: 34px; font-weight: 700; }
+  .prompt .small { color: #bbb; margin-top: 4px; }
+  .bar { height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .bar i { display: block; height: 100%; background: #3ea1ff; width: 0; }
+  label { display: block; color: #bbb; font-size: 14px; }
+  input, select { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; font-size: 15px; }
+  button { padding: 10px 14px; border-radius: 10px; border: 0; background: #3ea1ff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #2c2c2e; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 4px 6px; border-bottom: 1px solid #333; text-align: left; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  #status { color: #bbb; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="stage"></canvas>
+  <div class="side">
+    <div class="prompt">
+      <div class="big" id="p-big">Accuracy test</div>
+      <div class="small" id="p-small">Pick the setting below, then press Start.</div>
+      <div class="bar"><i id="p-bar"></i></div>
+      <button id="next" hidden style="margin-top:12px;width:100%;font-size:18px">Next (Space)</button>
+    </div>
+    <div>
+      <label>Distance and light (a label for this run)</label>
+      <select id="cond">
+        <option>Near (0.5 m), good light</option>
+        <option>Far (1.5 m), good light</option>
+        <option>Near (0.5 m), dim light</option>
+        <option>Far (1.5 m), dim light</option>
+      </select>
+    </div>
+    <div class="row">
+      <div style="flex:1"><label>Tries per shape</label><input id="reps" type="number" value="5" min="1" max="20"></div>
+      <div style="flex:1"><label>Seconds per try</label><input id="win" type="number" value="8" min="3" max="12"></div>
+    </div>
+    <div class="row">
+      <button id="start">Start shapes</button>
+      <button class="ghost" id="free">60 s false-alarm check</button>
+      <button class="ghost" id="stop">Stop</button>
+    </div>
+    <div id="status">Loading the hand model…</div>
+    <table id="results"><thead><tr><th>Run</th><th>Shape</th><th>Right</th><th>Wrong</th><th>Missed</th><th>Avg s</th></tr></thead><tbody></tbody></table>
+    <div class="row">
+      <button class="ghost" id="copy">Copy results</button>
+      <button class="ghost" id="clear">Clear all</button>
+    </div>
+    <pre id="raw" style="display:none"></pre>
+  </div>
+</div>
+<script type="module" src="/js/pages/trial.js"></script>
+</body>
+</html>

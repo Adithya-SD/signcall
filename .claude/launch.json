@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gestureos",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["pc-app/server/index.js"],
+      "port": 8080
+    }
+  ]
+}

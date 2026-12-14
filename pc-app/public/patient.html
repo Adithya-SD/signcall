@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>GestureOS · Bedside</title>
+<link rel="icon" href="/icons/app.svg">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/ward.css">
+</head>
+<body>
+<div class="stage-page">
+  <header class="bar">
+    <a href="/" class="btn quiet" style="min-height:44px;min-width:44px;padding:0;font-size:28px;text-decoration:none;color:#fff" aria-label="Back to start" title="Back to start">‹</a>
+    <div>
+      <div class="headline" id="bed-name">Bed</div>
+      <div class="footnote" style="color:rgba(255,255,255,0.55)" id="ward-line">Ward —</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="pill" id="pill-camera">Camera</span>
+    <span class="pill" id="pill-link">Link</span>
+    <button class="btn quiet" id="open-settings" style="min-height:36px;padding:0 10px;color:#fff;font-size:22px" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <div class="stage-wrap">
+    <canvas id="stage"></canvas>
+    <div class="stage-overlay">
+      <div class="toast" id="toast"><span class="dot"></span><span id="toast-text"></span><button class="btn" id="toast-cancel" hidden>Cancel</button></div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="settings" role="dialog" aria-label="Settings">
+  <div class="grab"></div>
+  <h2 class="title">Settings</h2>
+
+  <div class="row"><div class="lbl">Bed name<span class="caption">Shown on every alert</span></div><input id="s-bed" style="width:45%" placeholder="Bed 12"></div>
+  <div class="row"><div class="lbl">Camera</div><select id="s-camera"></select></div>
+  <div class="row"><div class="lbl">Mirror picture<span class="caption">On for a webcam facing the patient</span></div><button class="switch" id="s-mirror" role="switch" aria-checked="true"></button></div>
+  <div class="row"><div class="lbl">Brighten dim rooms</div><button class="switch" id="s-lowlight" role="switch" aria-checked="true"></button></div>
+  <div class="row"><div class="lbl">Require a still hand<span class="caption">A moving hand never fires</span></div><button class="switch" id="s-steady" role="switch" aria-checked="true"></button></div>
+  <div class="row"><div class="lbl">Hold time<span class="caption" id="s-hold-cap">Normal</span></div><input type="range" id="s-hold" min="0.6" max="1.8" step="0.1" value="1"></div>
+  <div class="row"><div class="lbl">Use processor, not graphics<span class="caption">Turn on if hands are never found. Reloads.</span></div><button class="switch" id="s-cpu" role="switch" aria-checked="false"></button></div>
+
+  <div class="pair-inline" id="pair" hidden>
+    <div class="lbl" style="margin-bottom:8px">Pair a nurse's phone<span class="caption">Scan with the phone's camera. Left opens in the browser, right opens the app.</span></div>
+    <div class="pair-codes">
+      <img id="pair-qr" alt="QR code that opens the nurse station in a phone browser">
+      <img id="pair-qr-app" alt="QR code that opens the installed GestureOS app">
+    </div>
+    <div class="footnote mono" id="pair-url"></div>
+  </div>
+
+  <details class="buried">
+    <summary>IP / CCTV camera</summary>
+    <div class="row"><div class="lbl">Name</div><input id="c-name" style="width:50%" placeholder="Room 4 dome"></div>
+    <div class="row"><div class="lbl">Stream address</div><input id="c-url" style="width:60%" placeholder="rtsp://user:pass@192.168.1.64:554/…"></div>
+    <div class="row"><div class="lbl">Mounted</div><select id="c-rotate"><option value="0">Upright</option><option value="90">Rotated 90°</option><option value="180">Upside down</option><option value="270">Rotated 270°</option></select></div>
+    <div class="row"><span class="footnote" id="c-status">Needs the GestureOS server and ffmpeg.</span><button class="btn" id="c-save">Add camera</button></div>
+  </details>
+
+  <div class="row"><div class="lbl">Leave this ward<span class="caption" id="s-leave-cap">Stops signalling from this bed</span></div><button class="btn danger" id="s-leave">Leave</button></div>
+
+  <div style="height:16px"></div>
+  <button class="btn big primary" id="close-settings">Done</button>
+</div>
+
+<script type="module" src="/js/pages/patient.js"></script>
+</body>
+</html>

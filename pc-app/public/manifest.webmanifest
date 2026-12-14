@@ -1,0 +1,28 @@
+{
+  "name": "GestureOS Nurse",
+  "short_name": "Nurse",
+  "description": "Receive patient gesture alerts on this device, even when the screen is off.",
+  "start_url": "/nurse.html?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0A0C10",
+  "theme_color": "#0A0C10",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    { "src": "/icons/app.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bedside",
+      "short_name": "Bedside",
+      "url": "/patient.html",
+      "icons": [{ "src": "/icons/app.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

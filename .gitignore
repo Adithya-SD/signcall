@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.log
+.~lock.*
+
+# built files and private notes
+release/
+review/
+review2/
+_DELETE_ME/
+
+# pc-app
+pc-app/tmp/
+pc-app/.env
+pc-app/config/tls/
+pc-app/config/actions.json
+pc-app/public/vendor/tasks-vision/
+
+# phone-app
+phone-app/.gradle/
+phone-app/build/
+phone-app/app/build/
+phone-app/local.properties

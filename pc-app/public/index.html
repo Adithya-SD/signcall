@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>GestureOS</title>
+<link rel="icon" href="/icons/app.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/ward.css">
+</head>
+<body>
+<div class="entry">
+  <div class="entry-inner">
+    <div class="brand">
+      <img src="/icons/icon-192.png" alt="">
+      <div>
+        <h1 class="title">GestureOS</h1>
+        <div class="caption">Touchless patient signalling</div>
+      </div>
+    </div>
+
+    <form id="form" class="field" autocomplete="off">
+      <label for="ward">Ward code</label>
+      <input id="ward" class="code-input" maxlength="8" placeholder="A1B2C3" spellcheck="false" autocapitalize="characters" required>
+      <div class="footnote">Everyone on the same ward code can hear each other. Make one up for your ward and share it with the nurses.</div>
+    </form>
+
+    <div class="field" id="net-field">
+      <label>Network</label>
+      <div class="seg" id="net" role="group">
+        <button type="button" data-net="auto" aria-pressed="true">Every road</button>
+        <button type="button" data-net="ward" aria-pressed="false">Ward only</button>
+        <button type="button" data-net="internet" aria-pressed="false">Internet only</button>
+      </div>
+      <div class="footnote" id="net-hint">Everything stays in the building. Works with no internet at all.</div>
+    </div>
+
+    <div class="roles">
+      <button class="role primary" id="role-bedside" data-go="/patient.html">
+        <span class="glyph">🛏️</span>
+        <span><span class="headline">Bedside</span><br><span class="caption" id="role-bedside-c">This device watches the patient's hand</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="role" id="role-nurse" data-go="/nurse.html">
+        <span class="glyph">🔔</span>
+        <span><span class="headline" id="role-nurse-h">Nurse station</span><br><span class="caption" id="role-nurse-c">This device gets the alerts</span></span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+
+    <div class="card pairing" id="pair" hidden>
+      <img id="pair-qr" alt="QR code that opens the nurse station in a phone browser">
+      <div>
+        <div class="headline">Pair a nurse's phone</div>
+        <div class="caption" style="margin:4px 0 10px">Scan with the phone's camera. Either code sets the phone to ward <b class="mono" id="pair-ward"></b> with nothing to type.</div>
+        <div class="pair-choice">
+          <span class="footnote"><b>Left</b> · any phone, opens in the browser</span>
+          <span class="footnote"><b>Right</b> · phones with the GestureOS app</span>
+        </div>
+        <div class="footnote mono" id="pair-url" style="margin-top:8px"></div>
+      </div>
+      <img id="pair-qr-app" alt="QR code that opens the installed GestureOS app">
+    </div>
+
+    <div class="footnote">Camera pictures never leave the bedside device. An alert carries only what was signalled, how urgent, and when — encrypted with the ward code.</div>
+  </div>
+</div>
+
+<script type="module">
+  const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  const ward = document.getElementById('ward');
+  ward.value = store('gestureos:ward') || '';
+  // In the app there is nothing to choose and nothing to type: every road is
+  // used, the shell finds the ward computer itself, and a ward code is the only
+  // thing left to enter.
+  const inApp = !!window.GestureOSAndroid;
+  const flavour = (() => { try { return window.GestureOSAndroid?.flavour?.() || ''; } catch { return ''; } })();
+  const found = new URLSearchParams(location.search).get('server') || '';
+  if (found) store('gestureos:server', found);
+  let net = inApp ? 'auto' : ({ lan: 'ward' }[store('gestureos:net')] || store('gestureos:net') || 'auto');
+  if (!['auto', 'ward', 'internet'].includes(net)) net = 'auto';
+  if (inApp) {
+    store('gestureos:net', 'auto');
+    document.getElementById('net-field').hidden = true;
+  }
+  // The nurse app leads with receiving; the bedside app keeps Bedside first.
+  if (inApp && flavour !== 'bedside') {
+    document.getElementById('role-nurse').classList.add('primary');
+    document.getElementById('role-bedside').classList.remove('primary');
+    document.getElementById('role-nurse-h').textContent = 'Join this ward';
+    document.getElementById('role-nurse-c').textContent = 'Start receiving alerts on this phone';
+    document.getElementById('role-bedside-c').textContent = 'Use this phone’s camera to watch a bed';
+    // Nurse first: the common choice should be the one under the thumb.
+    const roles = document.getElementById('role-nurse').parentNode;
+    roles.insertBefore(document.getElementById('role-nurse'), document.getElementById('role-bedside'));
+  }
+  const hints = {
+    auto: 'USB, ward Wi‑Fi and the internet all at once. The fastest road carries each alert; any one is enough.',
+    ward: 'USB and ward Wi‑Fi only. Nothing leaves the building, and it works with no internet at all.',
+    internet: 'Peer to peer over the internet only. Nurses can be anywhere; no ward computer needed.',
+  };
+  const seg = document.getElementById('net');
+  const paint = () => { for (const b of seg.children) b.setAttribute('aria-pressed', String(b.dataset.net === net)); document.getElementById('net-hint').textContent = hints[net]; };
+  if (inApp) { ward.focus(); }
+  seg.addEventListener('click', (e) => { const b = e.target.closest('[data-net]'); if (!b) return; net = b.dataset.net; store('gestureos:net', net); paint(); paintPair(); });
+  paint();
+  // A QR for the nurse's phone. It has to point at an address a phone can
+  // actually reach, which is never the localhost this page is usually opened
+  // on, so the server tells us its addresses on the network.
+  let lanBase = null;
+  const pair = document.getElementById('pair');
+  function paintPair() {
+    const code = ward.value.trim();
+    if (!lanBase || code.length < 3) { pair.hidden = true; return; }
+    const url = `${lanBase}/nurse.html?ward=${encodeURIComponent(code)}&net=${net}&server=${encodeURIComponent(lanBase)}`;
+    // The second code uses a scheme only the app claims, so a phone with the
+    // app installed lands in it directly instead of being offered a list of
+    // browsers — which is what happens when two apps can open the same link.
+    const app = `gestureos://pair?server=${encodeURIComponent(lanBase)}&ward=${encodeURIComponent(code)}`;
+    document.getElementById('pair-qr').src = `/api/qr?text=${encodeURIComponent(url)}`;
+    document.getElementById('pair-qr-app').src = `/api/qr?text=${encodeURIComponent(app)}`;
+    document.getElementById('pair-ward').textContent = code;
+    document.getElementById('pair-url').textContent = url;
+    pair.hidden = false;
+  }
+  if (!inApp) fetch('/api/config').then((r) => r.json()).then((cfg) => {
+    lanBase = (cfg.addresses || []).find((a) => !/\/\/(localhost|127\.)/.test(a)) || null;
+    paintPair();
+  }).catch(() => { /* opened as a plain file, or the server is gone */ });
+
+  ward.addEventListener('input', () => {
+    ward.value = ward.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    paintPair();
+  });
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    if (!ward.value) { ward.focus(); ward.reportValidity(); return; }
+    store('gestureos:ward', ward.value);
+    store('gestureos:net', net);
+    location.href = b.dataset.go;
+  }));
+  // Enter takes the role that leads on this screen.
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    (document.querySelector('.role.primary[data-go]') || document.querySelector('[data-go]')).click();
+  });
+</script>
+</body>
+</html>

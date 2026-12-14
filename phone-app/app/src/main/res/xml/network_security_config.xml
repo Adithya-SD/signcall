@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain HTTP and ws:// are allowed: the ward computer is reached at
+  http://10.x.x.x or 192.168.x.x, for which no certificate authority will issue,
+  and the USB road is ws://127.0.0.1 through adb reverse. What crosses them is
+  sealed end to end with the ward key (public/js/core/seal.js), so the transport
+  does not need to be trusted.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

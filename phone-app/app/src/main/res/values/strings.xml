@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Alerts -->
+    <string name="action_on_my_way">I\'m on my way</string>
+    <string name="action_view">View</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_not_now">Not now</string>
+
+    <!-- Critical takeover -->
+    <string name="critical_kicker">Emergency</string>
+    <string name="critical_raised">Raised at %1$s</string>
+
+    <plurals name="open_alerts">
+        <item quantity="one">%d alert needs attention</item>
+        <item quantity="other">%d alerts need attention</item>
+    </plurals>
+</resources>

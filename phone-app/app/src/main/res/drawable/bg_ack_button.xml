@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The one button on the lock-screen alert. A white pill on the red field, so
+  it is the only thing on the screen that can be pressed and looks like it.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/white" />
+    <corners android:radius="14dp" />
+</shape>

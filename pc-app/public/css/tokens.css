@@ -1,0 +1,110 @@
+/* ------------------------------- tokens --------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* Apple's system palette, which is tuned for exactly this: readable at a
+     glance, distinguishable at speed, and it already has a dark variant. */
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --blue: #007aff;
+  --green: #34c759;
+  --teal: #30b0c7;
+  --indigo: #5856d6;
+
+  --critical: var(--red);
+  --urgent: var(--orange);
+  --routine: var(--blue);
+  --info: var(--green);
+  --accent: var(--blue);
+
+  /* Greys as layered surfaces rather than arbitrary values: each step is a
+     sheet sitting on the one below it. */
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --raised: rgba(120, 120, 128, 0.08);
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-strong: rgba(120, 120, 128, 0.2);
+
+  --text: #000000;
+  --text-2: rgba(60, 60, 67, 0.72);
+  --text-3: rgba(60, 60, 67, 0.5);
+  --separator: rgba(60, 60, 67, 0.16);
+
+  --material: rgba(250, 250, 252, 0.72);
+  --material-thick: rgba(248, 248, 250, 0.92);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.12);
+
+  /* One radius scale. Larger surfaces get larger radii, the way physical
+     objects do — a big panel with a small radius reads as cheap. */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text",
+          "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Menlo, monospace;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --red: #ff453a;
+    --orange: #ff9f0a;
+    --blue: #0a84ff;
+    --green: #30d158;
+    --teal: #40c8e0;
+    --indigo: #5e5ce6;
+
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --raised: rgba(120, 120, 128, 0.18);
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-strong: rgba(120, 120, 128, 0.36);
+
+    --text: #ffffff;
+    --text-2: rgba(235, 235, 245, 0.66);
+    --text-3: rgba(235, 235, 245, 0.42);
+    --separator: rgba(84, 84, 88, 0.6);
+
+    --material: rgba(30, 30, 32, 0.72);
+    --material-thick: rgba(24, 24, 26, 0.94);
+    --scrim: rgba(0, 0, 0, 0.55);
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.5), 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Frostier and solid when the user has asked for less transparency, and
+   near-solid with a defined edge when they have asked for more contrast. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --material: var(--surface); --material-thick: var(--surface); }
+  .material, .material-thick { backdrop-filter: none !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: var(--text);
+    --separator: currentColor;
+    --material: var(--surface);
+  }
+  .card, .panel, .field input, .btn { border: 1px solid var(--separator); }
+}
+

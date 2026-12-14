@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tag slots for the spring attached to each animatable property of a view.
+
+  Keeping one animation per property per view is what makes an interrupted
+  gesture continue from where the view actually is. Without a stable key you
+  get a second spring fighting the first, and the element visibly stutters at
+  the moment it is grabbed.
+-->
+<resources>
+    <item name="tag_spring_x" type="id" />
+    <item name="tag_spring_y" type="id" />
+    <item name="tag_spring_scale_x" type="id" />
+    <item name="tag_spring_scale_y" type="id" />
+    <item name="tag_spring_alpha" type="id" />
+    <item name="tag_spring_other" type="id" />
+</resources>

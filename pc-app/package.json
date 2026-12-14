@@ -1,0 +1,44 @@
+{
+  "name": "gestureos",
+  "version": "2.0.0",
+  "description": "Touchless patient signalling: a held hand shape at the bed pages a nurse's phone over USB, ward Wi-Fi or the internet, whichever gets there.",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "vendor": "node tools/vendor.js",
+    "doctor": "node tools/doctor.js",
+    "fake-camera": "node tools/fakecamera.js",
+    "apk": "node tools/apk.js",
+    "apk:install": "node tools/apkinstall.js",
+    "test": "node tools/selftest.js",
+    "test:link": "node tools/linktest.js",
+    "test:bridge": "node tools/bridgetest.js",
+    "test:all": "node tools/selftest.js && node tools/linktest.js && node tools/bridgetest.js",
+    "exe": "node tools/exe.js",
+    "pack": "node tools/pack.js",
+    "bundle": "node tools/bundle.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "@mediapipe/tasks-vision": "0.10.14",
+    "ffmpeg-static": "^5.2.0",
+    "selfsigned": "^2.4.1"
+  },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@noble/ciphers": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

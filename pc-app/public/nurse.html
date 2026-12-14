@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GestureOS · Nurse</title>
+<link rel="icon" href="/icons/app.svg">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/ward.css">
+</head>
+<body>
+<div class="station">
+  <header class="bar material">
+    <a href="/" class="btn quiet" style="min-height:44px;min-width:44px;padding:0;font-size:28px;text-decoration:none" aria-label="Back to start" title="Back to start">‹</a>
+    <div>
+      <div class="headline">Nurse station</div>
+      <div class="footnote" id="ward-line">Ward —</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="pill" id="pill-link">Link</span>
+    <button class="btn quiet" id="open-menu" style="min-height:36px;padding:0 10px;font-size:22px" aria-label="Menu">⋯</button>
+  </header>
+
+  <main>
+    <div class="status-strip">
+      <span class="status-strip" id="roads" aria-label="Roads to the ward"></span>
+      <span class="pill" id="pill-sound">Sound</span>
+    </div>
+
+    <section>
+      <div class="section-h"><h2 class="headline">Beds watching</h2><span class="footnote" id="bed-count"></span></div>
+      <div class="beds" id="beds"></div>
+    </section>
+
+    <section>
+      <div class="section-h"><h2 class="headline">Alerts</h2><button class="btn quiet" id="clear-handled" style="min-height:32px;font-size:0.8125rem">Clear handled</button></div>
+      <div class="alerts" id="alerts"></div>
+      <div class="empty" id="empty"><span class="glyph">✋</span><span>No alerts. When a patient holds up a hand, it appears here.</span></div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="menu" role="dialog" aria-label="Menu">
+  <div class="grab"></div>
+  <h2 class="title">Nurse station</h2>
+  <div class="row"><div class="lbl">Your name<span class="caption">Patients see who is coming</span></div><input id="m-name" style="width:45%" placeholder="Priya"></div>
+  <div class="row"><div class="lbl">Sound and vibration</div><button class="switch" id="m-sound" role="switch" aria-checked="true"></button></div>
+  <div class="row"><div class="lbl">Send a test alert<span class="caption">Make sure this phone actually rings</span></div><button class="btn" id="m-test">Send</button></div>
+  <div class="row"><div class="lbl">Delivery stats</div><span class="footnote mono" id="m-stats">—</span></div>
+  <div class="row"><div class="lbl">Leave this ward<span class="caption" id="m-leave-cap">Stops alerts and clears this phone</span></div><button class="btn danger" id="m-leave">Leave</button></div>
+  <div style="height:16px"></div>
+  <button class="btn big primary" id="close-menu">Done</button>
+</div>
+
+<script type="module" src="/js/pages/nurse.js"></script>
+</body>
+</html>

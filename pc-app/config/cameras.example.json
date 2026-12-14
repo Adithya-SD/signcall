@@ -1,0 +1,11 @@
+[
+  {
+    "id": "example-ward-3",
+    "name": "Ward 3 - bed 4",
+    "url": "rtsp://admin:password@192.168.1.64:554/Streaming/Channels/102",
+    "kind": "rtsp",
+    "transport": "tcp",
+    "mirror": false,
+    "rotate": 0
+  }
+]

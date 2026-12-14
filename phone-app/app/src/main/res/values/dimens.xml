@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spacing on a 4pt grid, named for what it separates rather than how big it is.
+  Nothing in the layouts should invent a number that is not here — an
+  alignment you cannot point at a token for is an alignment nobody chose.
+-->
+<resources>
+    <dimen name="gutter">20dp</dimen>
+    <dimen name="bar_height">52dp</dimen>
+
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">14dp</dimen>
+    <dimen name="space_l">22dp</dimen>
+    <dimen name="space_xl">34dp</dimen>
+
+    <!-- Corner radii. Cards are generous; chips are nearly circular. -->
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_inner">14dp</dimen>
+
+    <!-- The minimum anything you can hit is allowed to be. -->
+    <dimen name="touch_min">48dp</dimen>
+</resources>

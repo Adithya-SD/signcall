@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same four level colours the monitor and the web receiver use, so a
+         nurse looking at either screen reads the same thing from the colour. -->
+    <color name="level_critical">#FFFF3B3B</color>
+    <color name="level_urgent">#FFFF9F2E</color>
+    <color name="level_routine">#FF3EA1FF</color>
+    <color name="level_info">#FF34D17C</color>
+
+    <color name="ink">#FF0B1220</color>
+    <color name="ic_launcher_background">#FF0B1220</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_45">#73FFFFFF</color>
+</resources>

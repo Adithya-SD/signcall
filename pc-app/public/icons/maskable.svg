@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GestureOS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#5BE7C4"/>
+      <stop offset="0.55" stop-color="#2FB6E8"/>
+      <stop offset="1" stop-color="#3B6BF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#ffffff" transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <rect x="152" y="150" width="46" height="156" rx="23"/>
+    <rect x="209" y="122" width="46" height="184" rx="23"/>
+    <rect x="266" y="138" width="46" height="168" rx="23"/>
+    <rect x="323" y="176" width="46" height="130" rx="23"/>
+    <rect x="96" y="238" width="46" height="128" rx="23" transform="rotate(-32 119 302)"/>
+    <rect x="152" y="268" width="217" height="118" rx="56"/>
+  </g>
+</svg>
